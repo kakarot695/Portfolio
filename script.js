@@ -2,15 +2,32 @@ const chatForm = document.getElementById('chat-form');
 const chatInput = document.getElementById('chat-input');
 const chatBox = document.getElementById('chat-box');
 
-chatForm.addEventListener('submit', function (event) {
+function addMessage(className, text) {
+  const div = document.createElement('div');
+  div.className = className;
+  div.textContent = text;
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+  return div;
+}
+
+chatForm.addEventListener('submit', async function (event) {
   event.preventDefault();
   const question = chatInput.value;
-
-  chatBox.innerHTML += '<div class="msg-user">You: ' + question + '</div>';
-  chatBox.innerHTML += '<div class="msg-bot">Bot: The backend is not connected yet.</div>';
-
   chatInput.value = '';
-  chatBox.scrollTop = chatBox.scrollHeight;
+
+  addMessage('msg-user', 'You: ' + question);
+  const waiting = addMessage('msg-bot', 'Bot: thinking...');
+
+  try {
+    const response = await fetch(
+      'http://localhost:8080/chat?message=' + encodeURIComponent(question)
+    );
+    const answer = await response.text();
+    waiting.textContent = 'Bot: ' + answer;
+  } catch (error) {
+    waiting.textContent = 'Bot: sorry, I could not reach the server.';
+  }
 });
 
 const feedbackForm = document.getElementById('feedback-form');
