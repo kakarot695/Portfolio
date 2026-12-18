@@ -21,7 +21,7 @@ chatForm.addEventListener('submit', async function (event) {
 
   try {
     const response = await fetch(
-      'http://localhost:8080/chat?message=' + encodeURIComponent(question)
+      'https://portfolio-backend-iuqs.onrender.com/chat?message=' + encodeURIComponent(question)
     );
     const answer = await response.text();
     waiting.textContent = 'Bot: ' + answer;
