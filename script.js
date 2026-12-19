@@ -33,8 +33,21 @@ chatForm.addEventListener('submit', async function (event) {
 const feedbackForm = document.getElementById('feedback-form');
 const feedbackMessage = document.getElementById('feedback-message');
 
-feedbackForm.addEventListener('submit', function (event) {
+feedbackForm.addEventListener('submit', async function (event) {
   event.preventDefault();
-  feedbackMessage.textContent = 'Thank you for your feedback!';
+
+  const text = document.getElementById('feedback-text').value;
+
+  try {
+    const response = await fetch('https://portfolio-backend-iuqs.onrender.com/feedback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+    feedbackMessage.textContent = await response.text();
+  } catch (error) {
+    feedbackMessage.textContent = 'Sorry, feedback could not be sent right now.';
+  }
+
   feedbackForm.reset();
 });
