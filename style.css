@@ -123,3 +123,38 @@ footer a {
   text-decoration: none;
   font-weight: bold;
 }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.2s;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+}
+
+.project-card h3 {
+  color: #1f3c88;
+  margin-top: 0;
+}
+
+.project-card .tech {
+  color: #f28c1e;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.project-card a {
+  color: #1f3c88;
+  font-weight: bold;
+}
