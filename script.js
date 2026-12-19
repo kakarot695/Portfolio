@@ -51,3 +51,17 @@ feedbackForm.addEventListener('submit', async function (event) {
 
   feedbackForm.reset();
 });
+
+const fills = document.querySelectorAll('.fill');
+
+const observer = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.style.width = entry.target.dataset.level + '%';
+    }
+  });
+});
+
+fills.forEach(function (fill) {
+  observer.observe(fill);
+});
